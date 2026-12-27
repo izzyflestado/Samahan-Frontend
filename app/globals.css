@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Inter Variable from rsms.me/inter (OFL license), served from public/fonts */
+@font-face {
+  font-family: "Inter Variable";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /*
   Design tokens. Each one becomes a Tailwind class:
   --color-muted   -> text-muted, bg-muted
@@ -19,16 +28,24 @@
   --color-card-border: rgba(255, 255, 255, 0.05);
 
   /* Fonts */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: "Inter Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Type sizes */
   --text-nav: 13px;
   --text-nav--line-height: 19.5px;
+  --text-crumb: 14px;
+  --text-crumb--line-height: 21px;
   --text-body: 16px;
   --text-body--line-height: 24px;
+  /* Page title: 32/36px up to 605px (mobile), grows evenly
+     to 48/48px at 768px, then stays 48px */
+  --text-title: clamp(32px, 9.82vw - 27.4px, 48px);
+  --text-title--line-height: clamp(36px, 7.36vw - 8.54px, 48px);
+  --text-title--letter-spacing: -1.056px;
 
   /* Font weights */
   --font-weight-medium: 510;
+  --font-weight-semibold: 590;
 
   /* Breakpoint where the navbar links replace the hamburger */
   --breakpoint-nav: 1024px;
@@ -36,6 +53,12 @@
   /* Page side padding: 23px up to 960px, grows evenly to 94px at 1440px,
      then stays 94px on every desktop. */
   --spacing-page: clamp(23px, 14.79vw - 119px, 94px);
+
+  /* Page intro (breadcrumb + title) */
+  --spacing-intro-top: 80px; /* header to breadcrumb */
+  --spacing-intro-gap: 16px; /* breadcrumb to title */
+  --spacing-crumb-gap: 8px; /* space around the "/" */
+  --container-title: 640px; /* title max width -> max-w-title */
 
   /* Navbar sizes */
   --spacing-header-mobile: 64px; /* header height below the sm breakpoint */
