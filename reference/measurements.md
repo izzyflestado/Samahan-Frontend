@@ -1,0 +1,22 @@
+## Viewport 942px
+- Page background: rgb(8, 9, 10)
+- Body text: 16px / 400 / line 24px, letter spacing normal, color rgb(247, 248, 248), font "Inter Variable"
+- Header: 942px x 73px, padding 0px, radius 0px, background rgba(0, 0, 0, 0), border 0px rgb(247, 248, 248)
+- Nav link: 13px / 400 / line 19.5px, letter spacing normal, color rgb(138, 143, 152), font "Inter Variable"
+- Heading: 48px / 590 / line 48px, letter spacing -1.056px, color rgb(247, 248, 248), font "Inter Variable", width 640px, top 189px
+- Cards found: 6
+- Grid columns: 2
+- Grid width: 894px
+- Space left of grid: 24px
+- Column gap: 24px
+- Row gap: 24px
+- Heading to cards: 96px
+- Card: 435px x 370px, padding 0px, radius 12px, background rgba(255, 255, 255, 0.05), border 1px rgba(255, 255, 255, 0.05)
+-Card hover background color: #151616 rgb 28, 28, 31 unhovered: 21,22,22
+- Logo: 84px x 84px, 176px from card left, 79px from card top
+- Card text "GitHub": 14px / 510 / line 21px, letter spacing -0.182px, color rgb(138, 143, 152), font "Inter Variable", 266px from card top
+- Card text "Connect GitHub to automat": 17px / 510 / line 27.2px, letter spacing normal, color rgb(247, 248, 248), font "Inter Variable", 291px from card top
+- Call-to-action heading: 40px / 510 / line 44px, letter spacing -0.88px, color rgb(247, 248, 248), font "Inter Variable"
+- Call-to-action button: 15px / 510 / line 40px, letter spacing normal, color rgb(8, 9, 10), font "Inter Variable"; 130px x 40px, padding 0px 16px, radius 9999px, background rgb(229, 229, 230), border 1px rgb(229, 229, 230)
+- Footer: 942px x 717px, padding 0px, radius 0px, background rgb(8, 9, 10), border 1px rgba(255, 255, 255, 0.05)
+- Footer link: 13px / 400 / line 20px, letter spacing -0.13px, color rgb(138, 143, 152), font "Inter Variable"
