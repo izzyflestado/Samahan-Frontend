@@ -35,28 +35,43 @@ npm run lint
 ## Project structure
 
 ```
-app/
-  layout.tsx                  root layout, metadata, Navbar
-  globals.css                 design tokens (colors, type, spacing) + font
-  page.tsx                    main page
-  integrations/[slug]/page.tsx  shared detail page template
-components/
-  Navbar.tsx, Breadcrumb.tsx, PageIntro.tsx
-  IntegrationGrid.tsx, IntegrationCard.tsx
-  icons/ChevronIcon.tsx
-  detail/
-    Gallery.tsx               image row, captions, arrows
-    Lightbox.tsx              enlarged image dialog
-    useImageZoom.ts           grow/shrink animation logic
-    ContentBlocks.tsx         headings, paragraphs, lists, quotes, video
-    InlineText.tsx            links and inline code inside text
-    DetailSidebar.tsx         logo, facts, Add to Linear
-data/
-  integrations.ts             card content + link builder
-  integrationDetails.ts       detail page content
-public/
-  fonts/ logos/ images/ videos/
-reference/                    screenshots and measurements
+├── app/
+│   ├── layout.tsx                 root layout, metadata, Navbar
+│   ├── page.tsx                   main page (intro + card grid)
+│   ├── globals.css                design tokens, font, global styles
+│   ├── favicon.ico                favicon (older browsers)
+│   ├── icon.svg                   favicon (modern browsers)
+│   ├── apple-icon.png             iOS home screen icon
+│   └── integrations/
+│       └── [slug]/
+│           └── page.tsx           shared detail page template
+├── components/
+│   ├── Navbar.tsx                 sticky header and navigation
+│   ├── Breadcrumb.tsx             breadcrumb used on both pages
+│   ├── PageIntro.tsx              main page breadcrumb and h1
+│   ├── IntegrationGrid.tsx        card list layout
+│   ├── IntegrationCard.tsx        one card, one link
+│   ├── icons/
+│   │   └── ChevronIcon.tsx        shared arrow icon
+│   └── detail/
+│       ├── Gallery.tsx            image row, captions, arrows
+│       ├── Lightbox.tsx           enlarged image dialog
+│       ├── useImageZoom.ts        grow/shrink animation logic
+│       ├── ContentBlocks.tsx      headings, paragraphs, lists, quotes, video
+│       ├── InlineText.tsx         links and inline code inside text
+│       └── DetailSidebar.tsx      logo, facts, Add to Linear
+├── data/
+│   ├── integrations.ts            card content and link builder
+│   └── integrationDetails.ts      detail page content
+├── public/
+│   ├── fonts/                     Inter Variable
+│   ├── logos/                     card and detail page logos
+│   ├── images/<slug>/             gallery images (1.png, 2.png, ...)
+│   └── videos/<slug>/             content videos
+└── reference/
+    ├── main-page/                 main page screenshots
+    ├── details-page/              detail page screenshots
+    └── measurements.md            exported measurements
 ```
 
 All sizes, colors and spacing come from tokens in `app/globals.css`; components use the matching Tailwind classes (for example `text-muted`, `px-page`, `max-w-grid`).
