@@ -21,7 +21,10 @@
   --color-foreground: #f7f8f8;
   --color-muted: #8a8f98;
   --color-subtle: #62666d; /* breadcrumb separator */
+  --color-verified: #5a5c63; /* "By Linear" check badge */
+  --color-gallery-arrow-hover: #28282c; /* rgb(40, 40, 44): gallery arrow hover circle */
   --color-line: #1d1d1e; /* navbar border and divider */
+  --color-divider: #23252b; /* rgb(35, 37, 43): detail page dividers */
   --color-nav-hover: #1c1c1d; /* nav link hover pill */
   --color-button: #e5e5e6;
   --color-button-hover: #ffffff;
@@ -30,6 +33,8 @@
   --color-card-hover: #1c1c1f; /* rgb(28, 28, 31) */
   --color-card-border: rgba(255, 255, 255, 0.05); /* card edge and inner divider */
   --color-arrow-hover: #232326; /* filled arrow circle on hover */
+  --color-code-bg: #1c1c1f; /* inline code background */
+  --color-code-border: rgba(255, 255, 255, 0.06); /* inline code outline */
 
   /* Fonts */
   --font-sans: "Inter Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -53,6 +58,30 @@
   --text-card-name--letter-spacing: -0.182px;
   --text-card-text: 17px;
   --text-card-text--line-height: 27.2px;
+
+  /* Detail page type (size / line height / tracking) */
+  /* Title: 32/36px up to 605px, grows evenly to 40/44px at 768px */
+  --text-detail-title: clamp(32px, 4.91vw + 2.31px, 40px);
+  --text-detail-title--line-height: clamp(36px, 4.91vw + 6.31px, 44px);
+  --text-detail-title--letter-spacing: -0.88px;
+  --text-detail-h2: 24px;
+  --text-detail-h2--line-height: 32px;
+  --text-detail-h2--letter-spacing: -0.29px;
+  --text-detail-h3: 20px;
+  --text-detail-h3--line-height: 32px;
+  --text-detail-body: 15px;
+  --text-detail-body--line-height: 24px;
+  --text-detail-body--letter-spacing: -0.17px;
+  --text-sidebar: 13.5px; /* same as the breadcrumb */
+  --text-sidebar--line-height: 20.25px;
+  --text-caption: 12px;
+  --text-caption--line-height: 18px;
+  --text-code: 13px;
+
+  /* Default speed for transition-colors etc. */
+  --default-transition-duration: 160ms;
+  --duration-expand: 500ms; /* gallery image grow/shrink -> duration-(--duration-expand) */
+  --ease-expand: cubic-bezier(0.2, 0.8, 0.2, 1); /* smooth ease-out -> ease-expand */
 
   --font-weight-medium: 510;
   --font-weight-semibold: 590;
@@ -85,6 +114,47 @@
   --spacing-card-arrow-gap: 8px; /* description to arrow circle */
   --spacing-card-arrow: 40px; /* arrow circle */
 
+  /* Detail page */
+  --container-detail: 1024px; /* page max width incl. side padding -> max-w-detail */
+  --spacing-detail-pad: 24px; /* side padding inside it, so content is 976px */
+  --container-detail-main: 624px; /* main column max width */
+  --spacing-detail-top: 64px; /* header to breadcrumb */
+  /* Title divider spacing: mobile values, then md and up */
+  --spacing-detail-divider-above-sm: 24px;
+  --spacing-detail-divider-below-sm: 32px;
+  --spacing-detail-divider: 48px; /* md+: title to divider, divider to content */
+  --spacing-detail-col-gap: 80px; /* main column to sidebar (desktop) */
+  --spacing-detail-section-sm: 24px; /* mobile: sidebar to gallery */
+  --spacing-detail-section: 48px; /* gallery to text; md+ sections */
+  --spacing-sidebar: clamp(200px, 27%, 260px); /* sidebar width: 27% of the row, 200px to 260px */
+  --spacing-sticky-top: 120px; /* sidebar sticks here */
+  --spacing-detail-logo: 48px;
+  --spacing-verified: 14px; /* "By Linear" check badge */
+  --radius-logo: 8px;
+  --radius-media: 16px; /* gallery images and videos */
+  --radius-code: 4px;
+  --spacing-sidebar-head-gap: 16px; /* icon to name */
+  --spacing-sidebar-divider-top-sm: 32px; /* mobile: name block to divider */
+  --spacing-sidebar-divider-top: 24px; /* md+: name block to divider */
+  --spacing-sidebar-divider-bottom: 16px; /* divider to facts */
+  --spacing-field-gap: 12px; /* between Website, Category, ... */
+  --spacing-sidebar-button-top: 16px; /* facts to Add to Linear */
+  /* Space above a text block, depending on what comes before it */
+  --spacing-heading-top: 56px; /* above h2 and h3 */
+  --spacing-after-h2: 12px;
+  --spacing-after-h3: 6px;
+  --spacing-block-gap: 16px; /* between paragraphs and other blocks */
+  --spacing-caption-gap: 16px; /* image to caption row */
+  --spacing-quote-pad: 24px;
+  --spacing-slide-peek: 67%; /* mobile slide width, so the next image peeks in */
+  --spacing-slide-gap: 16px;
+  --spacing-gallery-arrow: 32px; /* gallery arrow buttons */
+  --spacing-arrow-gap: 4px;
+  /* Centers the arrows on the caption's first line: (button - line) / 2 */
+  --spacing-arrow-offset: calc((var(--spacing-gallery-arrow) - var(--text-caption--line-height)) / 2);
+  --container-lightbox: 1200px; /* enlarged image max width */
+  --spacing-lightbox: 90vh; /* enlarged image max height */
+
   /* Navbar sizes */
   --spacing-header-mobile: 64px; /* header height below the sm breakpoint */
   --spacing-header: 72px;
@@ -101,6 +171,11 @@
      lines up with the page padding: (tap - icon) / 2 */
   --spacing-menu-offset-mobile: calc((var(--spacing-tap) - var(--spacing-menu-icon-mobile)) / 2);
   --spacing-menu-offset: calc((var(--spacing-tap) - var(--spacing-menu-icon)) / 2);
+}
+
+/* Hide the gallery scrollbar but keep it scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
 }
 
 /* No rubber-band bounce at the top/bottom, so the sticky navbar never moves */
