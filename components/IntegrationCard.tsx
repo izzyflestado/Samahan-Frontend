@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ChevronIcon from "@/components/icons/ChevronIcon";
 import { getIntegrationHref, type Integration } from "@/data/integrations";
 
 // One card = one link. Hover and keyboard focus look the same.
@@ -25,9 +26,7 @@ export default function IntegrationCard({ slug, name, description, logo }: Integ
             aria-hidden="true"
             className="flex size-card-arrow shrink-0 items-center justify-center rounded-full border border-card-border text-muted transition-colors group-hover:border-transparent group-hover:bg-arrow-hover group-hover:text-foreground group-focus-visible:border-transparent group-focus-visible:bg-arrow-hover group-focus-visible:text-foreground"
           >
-            <svg viewBox="0 0 16 16" fill="none" className="size-4">
-              <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <ChevronIcon />
           </span>
         </div>
       </Link>

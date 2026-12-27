@@ -2,125 +2,55 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import ChevronIcon from "@/components/icons/ChevronIcon";
+import Lightbox from "@/components/detail/Lightbox";
+import { useImageZoom } from "@/components/detail/useImageZoom";
 import type { DetailImage } from "@/data/integrationDetails";
-
-// Transform that makes the big image sit exactly over a slide.
-// Animating from/to it makes the image grow out of and back into the page.
-function overSlide(slide: DOMRect, big: DOMRect) {
-  const x = slide.left - big.left;
-  const y = slide.top - big.top;
-  return `translate(${x}px, ${y}px) scale(${slide.width / big.width}, ${slide.height / big.height})`;
-}
-
-const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Swipeable row of images. Below md each slide shows its own caption and the
 // next image peeks in. From md one image shows at a time, with the active
 // caption and the arrows (2+ images) in one row under it.
 export default function Gallery({ images }: { images: DetailImage[] }) {
   const trackRef = useRef<HTMLUListElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const slideRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const slideRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [active, setActive] = useState(0);
-  const [zoomed, setZoomed] = useState<number | null>(null);
+  const zoom = useImageZoom(slideRefs);
+
   const hasArrows = images.length >= 2;
-  const atStart = active === 0;
-  const atEnd = active === images.length - 1;
+  const caption = images[active]?.caption;
 
   // Track which slide is showing from the scroll position.
   function updateActive() {
     const track = trackRef.current;
     if (!track) return;
-    const slideWidth = track.scrollWidth / images.length;
-    setActive(Math.round(track.scrollLeft / slideWidth));
+    setActive(Math.round(track.scrollLeft / (track.scrollWidth / images.length)));
   }
 
-  function scrollByOne(direction: 1 | -1) {
-    const track = trackRef.current;
-    track?.scrollBy({ left: direction * track.clientWidth, behavior: "smooth" });
-  }
-
-  const bigRef = useRef<HTMLDivElement>(null);
-  const bigRect = useRef<DOMRect | null>(null); // big image position, untransformed
-  const [closing, setClosing] = useState(false);
-  const [zoomRatio, setZoomRatio] = useState(1); // width / height of the opened image
-
-  // Move the big image over the slide (or back to the center).
-  // A CSS transition animates it; changing it mid-way just reverses smoothly.
-  function placeOverSlide(index: number, over: boolean) {
-    const big = bigRef.current;
+  // Scroll so the target slide's left edge lines up with the track.
+  function goTo(index: number) {
     const slide = slideRefs.current[index];
-    if (!big || !slide || !bigRect.current) return;
-    big.style.transform = over ? overSlide(slide.getBoundingClientRect(), bigRect.current) : "";
+    trackRef.current?.scrollTo({ left: slide?.offsetLeft ?? 0, behavior: "smooth" });
   }
-
-  function openZoom(index: number) {
-    // Size the big image from the slide's own ratio, so it is known before
-    // the large file loads and nothing gets cropped.
-    const slide = slideRefs.current[index]?.getBoundingClientRect();
-    flushSync(() => {
-      if (slide) setZoomRatio(slide.width / slide.height);
-      setZoomed(index);
-    });
-    dialogRef.current?.showModal();
-    const big = bigRef.current;
-    if (!big) return;
-    bigRect.current = big.getBoundingClientRect();
-    // Start over the slide with no animation, then animate to the center.
-    big.style.transition = "none";
-    placeOverSlide(index, true);
-    big.getBoundingClientRect(); // apply the start position now
-    big.style.transition = "";
-    setClosing(false);
-    placeOverSlide(index, false);
-  }
-
-  function closeZoom() {
-    if (zoomed === null) return;
-    if (prefersReducedMotion()) return finishClose();
-    setClosing(true);
-    placeOverSlide(zoomed, true);
-  }
-
-  // Clicking while it is shrinking grows it again.
-  function toggleZoom() {
-    if (zoomed === null) return;
-    if (closing) {
-      setClosing(false);
-      placeOverSlide(zoomed, false);
-    } else {
-      closeZoom();
-    }
-  }
-
-  function finishClose() {
-    dialogRef.current?.close();
-    setClosing(false);
-    setZoomed(null);
-  }
-
-  const caption = images[active]?.caption;
 
   return (
     <div className="flex flex-col gap-caption-gap">
       <ul
         ref={trackRef}
         onScroll={updateActive}
-        className="no-scrollbar -mr-detail-pad flex items-start snap-x snap-mandatory gap-slide-gap overflow-x-auto pr-detail-pad md:mr-0 md:pr-0"
+        className="no-scrollbar relative -mr-detail-pad flex snap-x snap-mandatory items-start gap-slide-gap overflow-x-auto pr-detail-pad md:mr-0 md:pr-0"
       >
         {images.map((image, i) => (
           <li
             key={image.src}
+            ref={(el) => {
+              slideRefs.current[i] = el;
+            }}
             className={`shrink-0 snap-start ${hasArrows ? "w-slide-peek md:w-full" : "w-full"}`}
           >
             <figure className="flex flex-col gap-caption-gap">
               <button
-                ref={(el) => {
-                  slideRefs.current[i] = el;
-                }}
                 type="button"
-                onClick={() => openZoom(i)}
+                onClick={() => zoom.open(i)}
                 aria-label={`Enlarge image: ${image.alt}`}
                 className="block w-full cursor-zoom-in overflow-hidden rounded-media"
               >
@@ -143,49 +73,14 @@ export default function Gallery({ images }: { images: DetailImage[] }) {
           </p>
           {hasArrows && (
             <div className="-my-arrow-offset flex shrink-0 gap-arrow-gap">
-              <ArrowButton label="Previous image" disabled={atStart} onClick={() => scrollByOne(-1)} flip />
-              <ArrowButton label="Next image" disabled={atEnd} onClick={() => scrollByOne(1)} />
+              <ArrowButton label="Previous image" disabled={active === 0} onClick={() => goTo(active - 1)} flip />
+              <ArrowButton label="Next image" disabled={active === images.length - 1} onClick={() => goTo(active + 1)} />
             </div>
           )}
         </div>
       )}
 
-      {/* Enlarged image. <dialog> handles focus and the top layer. */}
-      <dialog
-        ref={dialogRef}
-        onCancel={(e) => {
-          e.preventDefault(); // Escape: animate out instead of closing at once
-          closeZoom();
-        }}
-        onClick={toggleZoom}
-        aria-label="Enlarged image"
-        className="m-auto size-full max-h-none max-w-none cursor-zoom-out bg-transparent p-page backdrop:bg-transparent"
-      >
-        {zoomed !== null && (
-          <>
-            <div
-              aria-hidden="true"
-              className={`fixed inset-0 bg-background/90 transition-opacity duration-(--duration-expand) ease-expand ${closing ? "opacity-0" : "opacity-100"}`}
-            />
-            <div className="relative flex size-full items-center justify-center">
-              <div
-                ref={bigRef}
-                onTransitionEnd={(e) => {
-                  if (e.propertyName === "transform" && closing) finishClose();
-                }}
-                style={{
-                  aspectRatio: zoomRatio,
-                  // As wide as fits: screen, max width, and max height at this ratio.
-                  width: `min(100%, var(--container-lightbox), calc(var(--spacing-lightbox) * ${zoomRatio}))`,
-                }}
-                className="relative origin-top-left overflow-hidden rounded-media transition-transform duration-(--duration-expand) ease-expand"
-              >
-                <Image src={images[zoomed].src} alt={images[zoomed].alt} fill sizes="100vw" className="object-contain" />
-              </div>
-            </div>
-          </>
-        )}
-      </dialog>
+      <Lightbox images={images} zoom={zoom} />
     </div>
   );
 }
@@ -201,9 +96,7 @@ function ArrowButton({ label, disabled, onClick, flip }: ArrowProps) {
       onClick={onClick}
       className="flex size-gallery-arrow items-center justify-center rounded-full text-muted transition-colors hover:bg-gallery-arrow-hover hover:text-foreground focus-visible:bg-gallery-arrow-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
     >
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={`size-4 ${flip ? "rotate-180" : ""}`}>
-        <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <ChevronIcon flip={flip} />
     </button>
   );
 }

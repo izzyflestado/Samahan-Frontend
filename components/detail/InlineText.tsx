@@ -6,7 +6,7 @@ export default function InlineText({ content }: { content: Inline[] }) {
     if (typeof part === "string") return part;
     if ("code" in part) {
       return (
-        <code key={i} className="rounded-code border border-code-border bg-code-bg px-[3px] py-px font-mono text-code">
+        <code key={i} className="rounded-code border border-code-border bg-code-bg px-code-x py-px font-mono text-code">
           {part.code}
         </code>
       );

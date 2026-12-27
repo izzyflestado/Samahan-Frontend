@@ -133,6 +133,7 @@
   --radius-logo: 8px;
   --radius-media: 16px; /* gallery images and videos */
   --radius-code: 4px;
+  --spacing-code-x: 3px; /* inline code side padding */
   --spacing-sidebar-head-gap: 16px; /* icon to name */
   --spacing-sidebar-divider-top-sm: 32px; /* mobile: name block to divider */
   --spacing-sidebar-divider-top: 24px; /* md+: name block to divider */
