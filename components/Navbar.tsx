@@ -13,7 +13,7 @@ const linkStyle =
 
 export default function Navbar() {
   return (
-    <header className="border-b border-line">
+    <header className="sticky top-0 z-10 border-b border-line bg-background">
       <div className="flex h-header-mobile items-center justify-between px-page sm:h-header">
         <Link href="/" className="rounded-md">
           <Image

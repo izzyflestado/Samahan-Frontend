@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 // Breadcrumb and the page's only h1.
 export default function PageIntro() {
   return (
@@ -5,14 +7,14 @@ export default function PageIntro() {
       <nav aria-label="Breadcrumb">
         <ol className="flex items-center gap-crumb-gap text-crumb text-muted">
           <li>
-            <a
-              href="https://linear.app/integrations"
+            <Link
+              href="/"
               className="rounded-sm transition-colors hover:text-foreground"
             >
               Integrations
-            </a>
+            </Link>
           </li>
-          <li aria-hidden="true">/</li>
+          <li aria-hidden="true" className="text-subtle">/</li>
           <li aria-current="page">Essentials</li>
         </ol>
       </nav>

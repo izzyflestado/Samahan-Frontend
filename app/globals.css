@@ -20,12 +20,16 @@
   --color-background: #08090a;
   --color-foreground: #f7f8f8;
   --color-muted: #8a8f98;
+  --color-subtle: #62666d; /* breadcrumb separator */
   --color-line: #1d1d1e; /* navbar border and divider */
   --color-nav-hover: #1c1c1d; /* nav link hover pill */
   --color-button: #e5e5e6;
   --color-button-hover: #ffffff;
   --color-button-text: #08090a;
-  --color-card-border: rgba(255, 255, 255, 0.05);
+  --color-card: #151616; /* rgb(21, 22, 22) */
+  --color-card-hover: #1c1c1f; /* rgb(28, 28, 31) */
+  --color-card-border: rgba(255, 255, 255, 0.05); /* card edge and inner divider */
+  --color-arrow-hover: #232326; /* filled arrow circle on hover */
 
   /* Fonts */
   --font-sans: "Inter Variable", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -44,6 +48,12 @@
   --text-title--letter-spacing: -1.056px;
 
   /* Font weights */
+  --text-card-name: 14px;
+  --text-card-name--line-height: 21px;
+  --text-card-name--letter-spacing: -0.182px;
+  --text-card-text: 17px;
+  --text-card-text--line-height: 27.2px;
+
   --font-weight-medium: 510;
   --font-weight-semibold: 590;
 
@@ -59,6 +69,21 @@
   --spacing-intro-gap: 16px; /* breadcrumb to title */
   --spacing-crumb-gap: 8px; /* space around the "/" */
   --container-title: 640px; /* title max width -> max-w-title */
+
+  /* Integration grid and cards */
+  --container-grid: 1021px; /* 3 cards of 323px + 2 gaps of 26px -> max-w-grid */
+  --spacing-grid-gap: clamp(24px, 1.77vw, 26px); /* 24px, growing to 26px on wide screens */
+  /* Title to cards: 32px on phones, grows evenly to 96px at 768px */
+  --spacing-grid-top: clamp(32px, 17.07vw - 35.08px, 96px);
+  /* Space below the grid: 64px on phones, grows evenly to 128px at 768px */
+  --spacing-page-bottom: clamp(64px, 16.67vw, 128px);
+  --radius-card: 12px;
+  --spacing-card-media: 240px; /* logo area height */
+  --spacing-card-logo: 84px;
+  --spacing-card-pad: 24px; /* bottom part padding */
+  --spacing-card-text-gap: 4px; /* name to description */
+  --spacing-card-arrow-gap: 8px; /* description to arrow circle */
+  --spacing-card-arrow: 40px; /* arrow circle */
 
   /* Navbar sizes */
   --spacing-header-mobile: 64px; /* header height below the sm breakpoint */
@@ -76,6 +101,12 @@
      lines up with the page padding: (tap - icon) / 2 */
   --spacing-menu-offset-mobile: calc((var(--spacing-tap) - var(--spacing-menu-icon-mobile)) / 2);
   --spacing-menu-offset: calc((var(--spacing-tap) - var(--spacing-menu-icon)) / 2);
+}
+
+/* No rubber-band bounce at the top/bottom, so the sticky navbar never moves */
+html,
+body {
+  overscroll-behavior-y: none;
 }
 
 body {
