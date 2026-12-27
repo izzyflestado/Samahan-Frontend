@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Design tokens. Each one becomes a Tailwind class:
+  --color-muted   -> text-muted, bg-muted
+  --spacing-page  -> px-page
+  --text-nav      -> text-nav (size + line height)
+*/
+@theme {
+  /* Colors */
+  --color-background: #08090a;
+  --color-foreground: #f7f8f8;
+  --color-muted: #8a8f98;
+  --color-line: #1d1d1e; /* navbar border and divider */
+  --color-nav-hover: #1c1c1d; /* nav link hover pill */
+  --color-button: #e5e5e6;
+  --color-button-hover: #ffffff;
+  --color-button-text: #08090a;
+  --color-card-border: rgba(255, 255, 255, 0.05);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Type sizes */
+  --text-nav: 13px;
+  --text-nav--line-height: 19.5px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+
+  /* Font weights */
+  --font-weight-medium: 510;
+
+  /* Breakpoint where the navbar links replace the hamburger */
+  --breakpoint-nav: 1024px;
+
+  /* Page side padding: 23px up to 960px, grows evenly to 94px at 1440px,
+     then stays 94px on every desktop. */
+  --spacing-page: clamp(23px, 14.79vw - 119px, 94px);
+
+  /* Navbar sizes */
+  --spacing-header-mobile: 64px; /* header height below the sm breakpoint */
+  --spacing-header: 72px;
+  --spacing-nav-item: 32px; /* link and button height */
+  --spacing-nav-item-x: 12px; /* link side padding */
+  --spacing-nav-gap: 8px; /* gap before Sign up and the menu button */
+  --spacing-nav-divider: 17px; /* gap on each side of the divider */
+  --spacing-divider: 16px; /* divider height */
+  --spacing-signup: 73px; /* Sign up width */
+  --spacing-tap: 44px; /* minimum tap target */
+  --spacing-menu-icon-mobile: 18px;
+  --spacing-menu-icon: 16px;
+  /* Pulls the menu button right so its icon, not its tap area,
+     lines up with the page padding: (tap - icon) / 2 */
+  --spacing-menu-offset-mobile: calc((var(--spacing-tap) - var(--spacing-menu-icon-mobile)) / 2);
+  --spacing-menu-offset: calc((var(--spacing-tap) - var(--spacing-menu-icon)) / 2);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* One visible focus style for every link and button */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
 }
