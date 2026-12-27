@@ -37,8 +37,8 @@
   /* Type sizes */
   --text-nav: 13px;
   --text-nav--line-height: 19.5px;
-  --text-crumb: 14px;
-  --text-crumb--line-height: 21px;
+  --text-crumb: 13.5px;
+  --text-crumb--line-height: 20.25px;
   --text-body: 16px;
   --text-body--line-height: 24px;
   /* Page title: 32/36px up to 605px (mobile), grows evenly
@@ -71,8 +71,8 @@
   --container-title: 640px; /* title max width -> max-w-title */
 
   /* Integration grid and cards */
-  --container-grid: 1021px; /* 3 cards of 323px + 2 gaps of 26px -> max-w-grid */
-  --spacing-grid-gap: clamp(24px, 1.77vw, 26px); /* 24px, growing to 26px on wide screens */
+  --container-grid: 1026px; /* 3 cards of 326px + 2 gaps of 24px -> max-w-grid */
+  --spacing-grid-gap: clamp(22px, 1.63vw, 24px); /* 22px, growing to 24px on wide screens */
   /* Title to cards: 32px on phones, grows evenly to 96px at 768px */
   --spacing-grid-top: clamp(32px, 17.07vw - 35.08px, 96px);
   /* Space below the grid: 64px on phones, grows evenly to 128px at 768px */
